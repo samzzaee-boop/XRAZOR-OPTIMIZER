@@ -15,11 +15,18 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: |
+      - name: Unzip dan Build
+        run: |
+          unzip -o XRAZOR-part8.zip
+          ls -R | head -100
+          GRADLEW=$(find . -name gradlew -type f | head -1)
+          echo "Ketemu: $GRADLEW"
+          cd "$(dirname "$GRADLEW")"
           chmod +x gradlew
           ./gradlew assembleDebug
-          mkdir -p output
-          cp app/build/outputs/apk/debug/app-debug.apk output/XRAZOR.apk
+          APK=$(find . -name "*.apk" | head -1)
+          mkdir -p $GITHUB_WORKSPACE/output
+          cp "$APK" $GITHUB_WORKSPACE/output/XRAZOR.apk
       - uses: actions/upload-artifact@v4
         with:
           name: XRAZOR
