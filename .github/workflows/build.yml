@@ -1,8 +1,5 @@
-name: Build XRAZOR
+name: Build XRAZOR KEYGEN
 on:
-  push:
-    branches: [ main ]
-    tags: [ 'v*' ]
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,25 +15,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-      - name: Unzip dan Build
+      - name: Unzip dan Build Keygen
         run: |
           ls -la
           for z in *.zip; do echo "Unzip $z"; unzip -o "$z"; done
-          ls -R | head -100
+          cat settings.gradle* 2>/dev/null || find . -name "settings.gradle*" -exec cat {} \;
           GRADLEW=$(find . -name gradlew -type f | head -1)
-          echo "Ketemu: $GRADLEW"
           cd "$(dirname "$GRADLEW")"
-          gradle assembleDebug --stacktrace
-          APK=$(find . -name "*.apk" | head -1)
+          gradle :keygen:assembleDebug --stacktrace
+          APK=$(find . -path "*keygen*" -name "*.apk" | head -1)
           echo "APK: $APK"
           mkdir -p $GITHUB_WORKSPACE/output
-          cp "$APK" $GITHUB_WORKSPACE/output/XRAZOR.apk
+          cp "$APK" $GITHUB_WORKSPACE/output/XRAZOR-KEYGEN.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: XRAZOR
-          path: output/XRAZOR.apk
-      - if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: output/XRAZOR.apk
-          generate_release_notes: true
+          name: XRAZOR-KEYGEN
+          path: output/XRAZOR-KEYGEN.apk
