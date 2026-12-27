@@ -17,7 +17,8 @@ jobs:
           java-version: 17
       - name: Unzip dan Build
         run: |
-          unzip -o XRAZOR-part8.zip
+          ls -la
+          for z in *.zip; do echo "Unzip $z"; unzip -o "$z"; done
           ls -R | head -100
           GRADLEW=$(find . -name gradlew -type f | head -1)
           echo "Ketemu: $GRADLEW"
