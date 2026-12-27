@@ -15,6 +15,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
       - name: Unzip dan Build
         run: |
           ls -la
@@ -23,9 +26,9 @@ jobs:
           GRADLEW=$(find . -name gradlew -type f | head -1)
           echo "Ketemu: $GRADLEW"
           cd "$(dirname "$GRADLEW")"
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          gradle assembleDebug --stacktrace
           APK=$(find . -name "*.apk" | head -1)
+          echo "APK: $APK"
           mkdir -p $GITHUB_WORKSPACE/output
           cp "$APK" $GITHUB_WORKSPACE/output/XRAZOR.apk
       - uses: actions/upload-artifact@v4
